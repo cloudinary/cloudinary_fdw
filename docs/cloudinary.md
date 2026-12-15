@@ -23,9 +23,9 @@ The Cloudinary Wrapper is a WebAssembly(Wasm) foreign data wrapper which allows 
 
 ## Available Versions
 
-| Version | Wasm Package URL                                                                            | Checksum                              | Required Wrappers Version |
-| ------- | ------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------- |
-| 0.1.0   | `https://github.com/cloudinary/cloudinary_fdw/releases/download/v0.1.0/cloudinary_fdw.wasm` | `<published with the v0.1.0 release>` | >=0.5.0                   |
+| Version | Wasm Package URL                                                                            | Checksum                                                           | Required Wrappers Version |
+| ------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------- |
+| 0.1.0   | `https://github.com/cloudinary/cloudinary_fdw/releases/download/v0.1.0/cloudinary_fdw.wasm` | `4104d92b29d6f72c1e7bd88d734acff11b6047353d5b5d3f83cdc8050b97db45` | >=0.5.0                   |
 
 ## Preparation
 
@@ -77,7 +77,7 @@ We need to provide Postgres with the credentials to access Cloudinary, and any a
         fdw_package_url 'https://github.com/cloudinary/cloudinary_fdw/releases/download/v0.1.0/cloudinary_fdw.wasm',
         fdw_package_name 'cloudinary:cloudinary-fdw',
         fdw_package_version '0.1.0',
-        fdw_package_checksum '<checksum>',
+        fdw_package_checksum '4104d92b29d6f72c1e7bd88d734acff11b6047353d5b5d3f83cdc8050b97db45',
         cloud_name '<cloud name>',
         api_key '<API key>',
         api_secret_id '<key_ID>' -- The Key ID from above.
@@ -93,7 +93,7 @@ We need to provide Postgres with the credentials to access Cloudinary, and any a
         fdw_package_url 'https://github.com/cloudinary/cloudinary_fdw/releases/download/v0.1.0/cloudinary_fdw.wasm',
         fdw_package_name 'cloudinary:cloudinary-fdw',
         fdw_package_version '0.1.0',
-        fdw_package_checksum '<checksum>',
+        fdw_package_checksum '4104d92b29d6f72c1e7bd88d734acff11b6047353d5b5d3f83cdc8050b97db45',
         cloud_name '<cloud name>',
         api_key '<API key>',
         api_secret '<API secret>' -- stored in plain text in pg_foreign_server

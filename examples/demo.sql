@@ -16,7 +16,7 @@ create server cloudinary_server
     fdw_package_url 'https://github.com/cloudinary/cloudinary_fdw/releases/download/v0.1.0/cloudinary_fdw.wasm',
     fdw_package_name 'cloudinary:cloudinary-fdw',
     fdw_package_version '0.1.0',
-    fdw_package_checksum '<checksum>',
+    fdw_package_checksum '4104d92b29d6f72c1e7bd88d734acff11b6047353d5b5d3f83cdc8050b97db45',
     cloud_name '<cloud name>',
     api_key '<API key>',
     api_secret_id '<key_id returned above>'

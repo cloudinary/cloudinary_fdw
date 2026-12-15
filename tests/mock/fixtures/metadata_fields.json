@@ -1,0 +1,31 @@
+[
+  {
+    "external_id": "sku",
+    "label": "SKU",
+    "type": "string",
+    "mandatory": false,
+    "default_value": null,
+    "validation": null
+  },
+  {
+    "external_id": "colors",
+    "label": "Colors",
+    "type": "set",
+    "mandatory": true,
+    "default_value": [
+      "red"
+    ],
+    "datasource": {
+      "values": [
+        {
+          "external_id": "red",
+          "value": "Red"
+        },
+        {
+          "external_id": "green",
+          "value": "Green"
+        }
+      ]
+    }
+  }
+]

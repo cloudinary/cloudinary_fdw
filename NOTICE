@@ -1,0 +1,9 @@
+Cloudinary FDW
+Copyright 2026 Cloudinary Ltd.
+
+This product includes files from Supabase Wrappers
+(https://github.com/supabase/wrappers).
+
+The files in supabase-wrappers-wit/ are copied from
+https://github.com/supabase/wrappers (wasm-wrappers/wit/v2),
+Copyright Supabase, licensed under the Apache License, Version 2.0.

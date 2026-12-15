@@ -1,0 +1,27 @@
+[
+  {
+    "name": "products",
+    "path": "products",
+    "external_id": "72022721b518280fd3936167c9c58e7d"
+  },
+  {
+    "name": "shoes",
+    "path": "products/shoes",
+    "external_id": "11fc5680d4a0d6803ad9d6556e338e14"
+  },
+  {
+    "name": "sale",
+    "path": "products/shoes/sale",
+    "external_id": "79485fddddf08d9115e0d7b5c6f6944c"
+  },
+  {
+    "name": "marketing",
+    "path": "marketing",
+    "external_id": "9cf6a364dc953e15f50bd5571cc771c5"
+  },
+  {
+    "name": "docs",
+    "path": "docs",
+    "external_id": "f162d5d3ceb6a967cfed33d2b2f7a303"
+  }
+]

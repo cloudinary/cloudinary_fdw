@@ -1,0 +1,41 @@
+{
+  "1931331b5242d730d08aa480cd1063ae": [
+    {
+      "transformation": "c_fill,h_200,w_200/",
+      "format": "jpg",
+      "bytes": 15200,
+      "id": "d1a",
+      "secure_url": "https://res.cloudinary.com/demo/image/upload/c_fill,h_200,w_200/v1/products/shoe-red.jpg"
+    },
+    {
+      "transformation": "w_1200,f_auto,q_auto/",
+      "format": "webp",
+      "bytes": 182000,
+      "id": "d1b",
+      "secure_url": "https://res.cloudinary.com/demo/image/upload/w_1200,f_auto,q_auto/v1/products/shoe-red"
+    },
+    {
+      "transformation": "t_thumb/",
+      "format": "jpg",
+      "bytes": 9100,
+      "id": "d1c",
+      "secure_url": "https://res.cloudinary.com/demo/image/upload/t_thumb/v1/products/shoe-red.jpg"
+    },
+    {
+      "transformation": "e_grayscale/",
+      "format": "png",
+      "bytes": 640000,
+      "id": "d1d",
+      "secure_url": "https://res.cloudinary.com/demo/image/upload/e_grayscale/v1/products/shoe-red.png"
+    }
+  ],
+  "1ed12a6c0f5c09c77e9b8b7bc162f802": [
+    {
+      "transformation": "c_fill,h_200,w_200/",
+      "format": "png",
+      "bytes": 21000,
+      "id": "d2a",
+      "secure_url": "https://res.cloudinary.com/demo/image/upload/c_fill,h_200,w_200/v1/products/shoe-blue.png"
+    }
+  ]
+}

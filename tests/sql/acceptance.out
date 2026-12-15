@@ -1,0 +1,102 @@
+-- Acceptance queries from the spec, plus the configuration and per-asset
+-- tables, run against the mock API. Usage history is left out: its dates
+-- depend on the day the test runs.
+-- Expected output: acceptance.out (regenerate with UPDATE_EXPECTED=1).
+\set VERBOSITY terse
+drop schema if exists acceptance cascade;
+NOTICE:  schema "acceptance" does not exist, skipping
+DROP SCHEMA
+create schema acceptance;
+CREATE SCHEMA
+import foreign schema cloudinary from server cloudinary_server into acceptance;
+IMPORT FOREIGN SCHEMA
+select count(*) from acceptance.assets where asset_folder = 'products';
+ count 
+-------
+     7
+(1 row)
+
+select public_id from acceptance.assets where public_id like 'products/shoe%' order by created_at desc limit 3;
+      public_id      
+---------------------
+ products/shoe-white
+ products/shoe-black
+ products/shoe-green
+(3 rows)
+
+select public_id from acceptance.assets where bytes > 2000000 and format in ('jpg', 'png') order by public_id;
+      public_id      
+---------------------
+ marketing/banner
+ orphan-image
+ products/bag-1
+ products/shoe-blue
+ products/shoe-red
+ products/shoe-white
+(6 rows)
+
+select a.public_id from acceptance.assets a left join products p on p.image_id = a.public_id where p.id is null order by a.public_id;
+NOTICE:  cloudinary_fdw: no filter on assets could be pushed down, so this query scans every asset in the cloud
+      public_id      
+---------------------
+ docs/manual.pdf
+ marketing/banner
+ marketing/promo
+ orphan-image
+ products/bag-2
+ products/shoe-black
+ products/shoe-green
+ products/shoe-white
+(8 rows)
+
+select plan, credits_used, storage_bytes, bandwidth_bytes, transformations, last_updated from acceptance.usage;
+ plan | credits_used | storage_bytes | bandwidth_bytes | transformations | last_updated 
+------+--------------+---------------+-----------------+-----------------+--------------
+ Plus |        27.07 |    5368709120 |      7340032000 |           15234 | 2024-03-20
+(1 row)
+
+update acceptance.assets set tags = '["sale"]'::jsonb where asset_id = '1931331b5242d730d08aa480cd1063ae';
+UPDATE 1
+select public_id, tags from acceptance.assets where asset_id = '1931331b5242d730d08aa480cd1063ae';
+     public_id     |   tags   
+-------------------+----------
+ products/shoe-red | ["sale"]
+(1 row)
+
+insert into acceptance.assets (public_id) values ('x'); -- must error
+ERROR:  guest fdw error: cloudinary_fdw: insert is not supported; only update on assets is supported
+select name, settings->>'folder' as folder from acceptance.upload_presets where unsigned order by name;
+  name   | folder 
+---------+--------
+ Default | 
+ ugc     | ugc
+(2 rows)
+
+select name from acceptance.transformations where named and not used;
+  name  
+--------
+ t_hero
+(1 row)
+
+select resource_type, tag from acceptance.tags where tag like 'sale%' order by 1, 2;
+ resource_type |    tag    
+---------------+-----------
+ image         | sale
+ image         | sale-2026
+ video         | sale
+(3 rows)
+
+select a.public_id, d.transformation, d.bytes from acceptance.assets a cross join lateral (select * from acceptance.asset_derived d where d.asset_id = a.asset_id offset 0) d where a.public_id = 'products/shoe-red' order by d.bytes desc;
+     public_id     |    transformation     | bytes  
+-------------------+-----------------------+--------
+ products/shoe-red | e_grayscale/          | 640000
+ products/shoe-red | w_1200,f_auto,q_auto/ | 182000
+ products/shoe-red | c_fill,h_200,w_200/   |  15200
+ products/shoe-red | t_thumb/              |   9100
+(4 rows)
+
+select * from acceptance.asset_versions; -- must error: needs an asset_id
+ERROR:  guest fdw error: cloudinary_fdw: asset_versions needs an asset_id filter: where asset_id = '...', where asset_id in (...), or a lateral subquery per asset (a plain join can't pass asset_id down; see the docs)
+drop schema acceptance cascade;
+NOTICE:  drop cascades to 13 other objects
+DROP SCHEMA

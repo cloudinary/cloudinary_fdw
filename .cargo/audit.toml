@@ -1,0 +1,9 @@
+[advisories]
+ignore = [
+    # chrono is unmaintained. This is an unmaintained notice, not a known
+    # vulnerability, and no fixed version exists. chrono is used only to parse
+    # and format dates and for date arithmetic in src/expression.rs,
+    # src/mapping.rs, src/plan.rs and src/lib.rs. Revisit this entry if a
+    # vulnerability is reported or a maintained replacement is adopted.
+    "RUSTSEC-2026-0543",
+]

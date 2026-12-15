@@ -1,0 +1,26 @@
+[
+  {
+    "name": "t_thumb",
+    "allowed_for_strict": true,
+    "used": true,
+    "named": true
+  },
+  {
+    "name": "t_hero",
+    "allowed_for_strict": false,
+    "used": false,
+    "named": true
+  },
+  {
+    "name": "c_fill,h_200,w_200",
+    "allowed_for_strict": false,
+    "used": true,
+    "named": false
+  },
+  {
+    "name": "w_1200,f_auto,q_auto",
+    "allowed_for_strict": false,
+    "used": true,
+    "named": false
+  }
+]

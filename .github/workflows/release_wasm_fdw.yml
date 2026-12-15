@@ -1,0 +1,110 @@
+name: Release
+
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+' # Push events to matching wasm fdw tag, i.e. v1.0.2
+
+permissions: {}
+
+jobs:
+  release:
+    name: Create Wasm FDW Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal -c rustfmt -t wasm32-unknown-unknown
+          rustup default stable
+          cargo install --locked cargo-component --version 0.21.1
+          cargo install --list
+
+      - name: Check tag matches crate version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          CRATE_VERSION=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[0].version')
+          test "v${CRATE_VERSION}" = "${TAG}" || { echo "tag ${TAG} != crate version ${CRATE_VERSION}"; exit 1; }
+          grep -q "cloudinary:cloudinary-fdw@${CRATE_VERSION};" wit/world.wit || { echo "wit/world.wit version mismatch"; exit 1; }
+
+      - name: Build Wasm FDW
+        run: |
+          cargo component build --release --target wasm32-unknown-unknown
+
+      - name: Calculate Wasm file checksum
+        run: |
+          cd target/wasm32-unknown-unknown/release
+          sha256sum cloudinary_fdw.wasm > "$GITHUB_WORKSPACE/checksum.txt"
+          cat "$GITHUB_WORKSPACE/checksum.txt"
+
+      - name: Extract package info
+        id: extract
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          PACKAGE=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[0].metadata.component.package')
+          VERSION=$(echo "${TAG}" | sed -E 's/v(.*)/\1/')
+          CHECKSUM=$(cut -d ' ' -f 1 checksum.txt)
+          echo "PACKAGE=$PACKAGE" >> "$GITHUB_OUTPUT"
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "CHECKSUM=$CHECKSUM" >> "$GITHUB_OUTPUT"
+
+      - name: Create README.txt
+        env:
+          PACKAGE: ${{ steps.extract.outputs.PACKAGE }}
+          VERSION: ${{ steps.extract.outputs.VERSION }}
+          CHECKSUM: ${{ steps.extract.outputs.CHECKSUM }}
+        run: |
+          cat > README.txt <<EOF
+          Cloudinary Wasm foreign data wrapper ${VERSION}
+
+          Available Versions row for docs/cloudinary.md:
+
+          | ${VERSION} | \`https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/cloudinary_fdw.wasm\` | \`${CHECKSUM}\` | >=0.5.0 |
+
+          To use it on Supabase:
+
+          create extension if not exists wrappers with schema extensions;
+
+          create foreign data wrapper wasm_wrapper
+            handler wasm_fdw_handler
+            validator wasm_fdw_validator;
+
+          select vault.create_secret('<api secret>', 'cloudinary', 'Cloudinary API secret for Wrappers');
+
+          create server cloudinary_server
+            foreign data wrapper wasm_wrapper
+            options (
+              fdw_package_url 'https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/cloudinary_fdw.wasm',
+              fdw_package_name '${PACKAGE}',
+              fdw_package_version '${VERSION}',
+              fdw_package_checksum '${CHECKSUM}',
+              cloud_name '<cloud name>',
+              api_key '<api key>',
+              api_secret_id '<key_id returned by vault.create_secret>'
+            );
+
+          create schema if not exists cloudinary;
+          import foreign schema cloudinary from server cloudinary_server into cloudinary;
+
+          For more details, see docs/cloudinary.md.
+          EOF
+
+      - name: Create release
+        id: create_release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            README.txt
+            checksum.txt
+            ./target/wasm32-unknown-unknown/release/cloudinary_fdw.wasm

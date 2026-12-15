@@ -1,0 +1,14 @@
+[
+  {
+    "external_id": "00000000-0000-0000-0000-000000000010",
+    "name": "auto",
+    "display_name": "Auto",
+    "predefined": true
+  },
+  {
+    "external_id": "6a2f0c3e-1b2c-4d5e-8f90-123456789abc",
+    "name": "custom_hd",
+    "display_name": "Custom HD",
+    "predefined": false
+  }
+]

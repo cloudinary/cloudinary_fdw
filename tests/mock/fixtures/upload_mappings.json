@@ -1,0 +1,10 @@
+[
+  {
+    "folder": "supabase-avatars",
+    "template": "https://abcdefghijklmnop.supabase.co/storage/v1/object/public/avatars/"
+  },
+  {
+    "folder": "wiki",
+    "template": "https://upload.wikimedia.org/wikipedia/"
+  }
+]

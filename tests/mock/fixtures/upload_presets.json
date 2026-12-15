@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Default",
+    "unsigned": true,
+    "settings": {
+      "overwrite": false,
+      "unique_filename": true,
+      "type": "upload"
+    }
+  },
+  {
+    "name": "products_signed",
+    "unsigned": false,
+    "settings": {
+      "folder": "products",
+      "tags": "catalog",
+      "type": "upload"
+    }
+  },
+  {
+    "name": "ugc",
+    "unsigned": true,
+    "settings": {
+      "folder": "ugc",
+      "moderation": "manual",
+      "type": "upload"
+    }
+  },
+  {
+    "name": "private_docs",
+    "unsigned": false,
+    "settings": {
+      "folder": "docs",
+      "type": "authenticated"
+    }
+  }
+]

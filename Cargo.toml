@@ -1,0 +1,33 @@
+[package]
+name = "cloudinary_fdw"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Supabase Wrappers Wasm foreign data wrapper for Cloudinary"
+homepage = "https://github.com/cloudinary/cloudinary_fdw"
+repository = "https://github.com/cloudinary/cloudinary_fdw"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+strip = "debuginfo"
+lto = true
+
+[dependencies]
+wit-bindgen-rt = "0.41.0"
+serde_json = "1.0.157"
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+chrono = { version = "0.4.38", default-features = false, features = ["alloc"] }
+
+[package.metadata.component]
+package = "cloudinary:cloudinary-fdw"
+
+[package.metadata.component.dependencies]
+
+[package.metadata.component.target]
+path = "wit"
+
+[package.metadata.component.target.dependencies]
+"supabase:wrappers" = { path = "./supabase-wrappers-wit" }

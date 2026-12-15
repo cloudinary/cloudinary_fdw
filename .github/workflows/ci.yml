@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Lint, unit and integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal -c clippy,rustfmt -t wasm32-unknown-unknown
+          rustup default stable
+          cargo install --locked cargo-component --version 0.21.1
+          cargo install --locked cargo-audit
+
+      - name: Audit dependencies (RustSec)
+        run: cargo audit --deny warnings
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Clippy (native, pure modules)
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Clippy (wasm)
+        run: cargo component clippy --release --target wasm32-unknown-unknown -- -D warnings
+
+      - name: Unit tests
+        run: cargo test
+
+      - name: Build Wasm FDW
+        run: cargo component build --release --target wasm32-unknown-unknown
+
+      - name: Check package size (< 2 MB)
+        run: |
+          size=$(stat -c %s target/wasm32-unknown-unknown/release/cloudinary_fdw.wasm)
+          echo "cloudinary_fdw.wasm: $size bytes"
+          test "$size" -lt 2097152
+
+      - name: Integration tests (mock API + Supabase Postgres)
+        run: SKIP_BUILD=1 tests/run_integration.sh

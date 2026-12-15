@@ -1,0 +1,32 @@
+{
+  "plan": "Plus",
+  "last_updated": "2024-03-20",
+  "date_requested": "2024-03-21T00:00:00Z",
+  "transformations": {
+    "usage": 15234,
+    "credits_usage": 15.23
+  },
+  "objects": {
+    "usage": 11
+  },
+  "bandwidth": {
+    "usage": 7340032000,
+    "credits_usage": 6.84
+  },
+  "storage": {
+    "usage": 5368709120,
+    "credits_usage": 5.0
+  },
+  "credits": {
+    "usage": 27.07,
+    "limit": 225,
+    "used_percent": 12.03
+  },
+  "requests": 2048,
+  "resources": 11,
+  "derived_resources": 40,
+  "media_limits": {
+    "image_max_size_bytes": 20971520,
+    "video_max_size_bytes": 104857600
+  }
+}
